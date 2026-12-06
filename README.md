@@ -6,7 +6,7 @@
 
 ---
 
-## 🛠 1. 프로젝트 개요 및 기술 스택
+##  1. 프로젝트 개요 및 기술 스택
 
 - **핵심 목적**: AI 기반 이력서 진단·피드백 및 맞춤형 채용 공고 추천 서비스를 안정적으로 중계하기 위한 Backend-For-Frontend(BFF) 백엔드 구축
 - **주요 기술 스택**:
@@ -21,7 +21,7 @@
 
 ---
 
-## 🏗 2. 시스템 아키텍처 (System Architecture)
+##  2. 시스템 아키텍처 (System Architecture)
 
 ![System Architecture](./docs/architecture.png)
 
@@ -32,7 +32,7 @@
 
 ---
 
-## ⚡ 3. 핵심 기능 및 동작 파이프라인
+##  3. 핵심 기능 및 동작 파이프라인
 
 ### ① 인증 및 다중 소셜 로그인 통합 파이프라인
 1. **일반 로그인 및 토큰 재발급**: `POST /api/auth/login` 인증 시 JWT Access Token과 `HttpOnly`·`Secure` Refresh Token 쿠키(`path=/api/auth/refresh`)를 발급하고, 만료 시 `POST /api/auth/refresh`에서 쿠키와 DB `RefreshToken`을 대조해 재발급합니다. (`UserDetailsImpl`이 `UserDetails`와 `OAuth2User`를 동시 구현하여 일반·소셜 인증 주체를 단일화)
@@ -49,7 +49,7 @@
 2. **Caffeine 로컬 캐시 4종 조회**: `JobBffService` 및 별도 캐시 빈 `JobDetailCacheService`(Self-invocation 프록시 우회 방지)가 로컬 캐시를 우선 확인하며, **캐시 적중 시 외부 AI 서버 호출 없이 반환 (정량 수치는 미측정)**합니다.
 3. **BFF 경량화 및 N+1 해결**: 캐시 미스 시에만 `RestClient`(Connect/Read 타임아웃 각 30초)로 외부 AI 서버를 호출해 프론트엔드 전용 경량 DTO로 가공합니다. 맞춤 추천 공고의 스크랩 여부는 유저 스크랩 목록을 일괄 조회한 뒤 `Set<String>` 메모리 매핑으로 판별하고, 마이페이지(`MyPageFacade`)는 `left join fetch` 단일 쿼리(`UserRepository.findByIdWithProfile`)와 무트랜잭션 조율로 N+1 및 커넥션 점유 문제를 해결했습니다.
 
-#### 📊 `CacheConfig` Caffeine 로컬 캐시 4종 명세 (`expireAfterWrite`, `recordStats` 공통 적용)
+####  `CacheConfig` Caffeine 로컬 캐시 4종 명세 (`expireAfterWrite`, `recordStats` 공통 적용)
 
 | 캐시 이름 (`cacheName`) | 적용 대상 및 용도 | TTL | 최대 개수 (`maximumSize`) |
 | :--- | :--- | :---: | :---: |
@@ -64,7 +64,7 @@
 
 ---
 
-## 🛡 4. 인프라 운영·보안 및 배포 자동화
+##  4. 인프라 운영·보안 및 배포 자동화
 
 본 서비스는 **AWS EC2(Ubuntu 24.04) 직접 배포** 환경으로 일원화하여 운영했습니다.
 
@@ -87,7 +87,7 @@
 
 ---
 
-## 📑 5. API 명세서 요약 (API Specification)
+##  5. API 명세서 요약 (API Specification)
 
 실제 컨트롤러(`src/main/java/com/career/analytics/controller/`, 총 19개 컨트롤러) 기준 엔드포인트 명세입니다.
 
